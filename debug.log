@@ -1,0 +1,175 @@
+2025-08-04 14:59:46,146 - __main__ - INFO - Initializing components...
+2025-08-04 14:59:46,149 - __main__ - INFO - Starting Groq client initialization...
+2025-08-04 14:59:46,847 - __main__ - INFO - Testing Groq connection...
+2025-08-04 14:59:46,958 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-bada9c9a-c3c8-40b5-9780-95b3675feb1d', 'json_data': {'messages': [{'role': 'user', 'content': 'Hi'}], 'model': 'meta-llama/llama-4-scout-17b-16e-instruct', 'max_tokens': 5}}
+2025-08-04 14:59:47,000 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-08-04 14:59:47,001 - httpcore.connection - DEBUG - connect_tcp.started host='api.groq.com' port=443 local_address=None timeout=5.0 socket_options=None
+2025-08-04 14:59:47,069 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001DC8A904590>
+2025-08-04 14:59:47,070 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x000001DC8A8B5D90> server_hostname='api.groq.com' timeout=5.0
+2025-08-04 14:59:47,088 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001DC8A925090>
+2025-08-04 14:59:47,088 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-08-04 14:59:47,089 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-08-04 14:59:47,089 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-08-04 14:59:47,089 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-08-04 14:59:47,090 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-08-04 14:59:47,233 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Mon, 04 Aug 2025 09:29:47 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'30000'), (b'x-ratelimit-remaining-requests', b'996'), (b'x-ratelimit-remaining-tokens', b'29994'), (b'x-ratelimit-reset-requests', b'4m57.926s'), (b'x-ratelimit-reset-tokens', b'12ms'), (b'x-request-id', b'req_01k1t6mt2bex2td9ymge2brk4a'), (b'cf-cache-status', b'DYNAMIC'), (b'Set-Cookie', b'__cf_bm=3wG73s14xuZm.Ya7CByyR1BZ3EEIztBKcA8GK73FUuU-1754299787-1.0.1.1-gcd7Lpbe80ckG_ppLeDL2Mpm84NVW1TO.FxlrhHOjPY.arIK4cNh_KJ1qR4omj_VJS0UhBmhO_id6jB..PJ1VBVKXSeEYYHIRU3OLsJAnmk; path=/; expires=Mon, 04-Aug-25 09:59:47 GMT; domain=.groq.com; HttpOnly; Secure; SameSite=None'), (b'Server', b'cloudflare'), (b'CF-RAY', b'969d0846ac05efd5-BOM'), (b'Content-Encoding', b'gzip'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-08-04 14:59:47,234 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 14:59:47,234 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-08-04 14:59:47,235 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-08-04 14:59:47,235 - httpcore.http11 - DEBUG - response_closed.started
+2025-08-04 14:59:47,236 - httpcore.http11 - DEBUG - response_closed.complete
+2025-08-04 14:59:47,236 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Mon, 04 Aug 2025 09:29:47 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '30000', 'x-ratelimit-remaining-requests': '996', 'x-ratelimit-remaining-tokens': '29994', 'x-ratelimit-reset-requests': '4m57.926s', 'x-ratelimit-reset-tokens': '12ms', 'x-request-id': 'req_01k1t6mt2bex2td9ymge2brk4a', 'cf-cache-status': 'DYNAMIC', 'set-cookie': '__cf_bm=3wG73s14xuZm.Ya7CByyR1BZ3EEIztBKcA8GK73FUuU-1754299787-1.0.1.1-gcd7Lpbe80ckG_ppLeDL2Mpm84NVW1TO.FxlrhHOjPY.arIK4cNh_KJ1qR4omj_VJS0UhBmhO_id6jB..PJ1VBVKXSeEYYHIRU3OLsJAnmk; path=/; expires=Mon, 04-Aug-25 09:59:47 GMT; domain=.groq.com; HttpOnly; Secure; SameSite=None', 'server': 'cloudflare', 'cf-ray': '969d0846ac05efd5-BOM', 'content-encoding': 'gzip', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-08-04 14:59:47,238 - __main__ - INFO - Groq client loaded successfully
+2025-08-04 14:59:47,242 - __main__ - INFO - Testing database connection...
+2025-08-04 14:59:47,294 - __main__ - INFO - Database connected, testing queries...
+2025-08-04 14:59:47,304 - __main__ - INFO - Database test successful - 10 tables found
+2025-08-04 15:00:01,948 - __main__ - INFO - Initializing components...
+2025-08-04 15:00:01,950 - __main__ - INFO - User input received: 'show me 5 records of any table'
+2025-08-04 15:00:01,952 - __main__ - INFO - Starting response generation...
+2025-08-04 15:00:01,957 - __main__ - INFO - Starting query generation for: 'show me 5 records of any table'
+2025-08-04 15:00:01,958 - __main__ - INFO - Groq client found, generating SQL...
+2025-08-04 15:00:01,965 - __main__ - INFO - Sending request to Groq...
+2025-08-04 15:00:01,969 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-e4fbdb7e-bfe8-4792-a943-fa42fdb0f099', 'json_data': {'messages': [{'role': 'user', 'content': '\n        You are a MySQL expert. Convert this question to SQL for a QAD ERP database:\n        \n        Question: show me 5 records of any table\n        \n        Available tables: si_mstr, pt_mstr, loc_mstr, in_mstr, ld_det, po_mstr, pod_det\n        \n        Return only the SQL query wrapped in ```sql ... ``` tags.\n        '}], 'model': 'meta-llama/llama-4-scout-17b-16e-instruct', 'max_tokens': 500, 'temperature': 0}}
+2025-08-04 15:00:01,971 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-08-04 15:00:01,972 - httpcore.connection - DEBUG - close.started
+2025-08-04 15:00:01,973 - httpcore.connection - DEBUG - close.complete
+2025-08-04 15:00:01,974 - httpcore.connection - DEBUG - connect_tcp.started host='api.groq.com' port=443 local_address=None timeout=5.0 socket_options=None
+2025-08-04 15:00:01,986 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001DC8A9C4050>
+2025-08-04 15:00:01,987 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x000001DC8A8B5D90> server_hostname='api.groq.com' timeout=5.0
+2025-08-04 15:00:02,004 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001DC8A8CAFD0>
+2025-08-04 15:00:02,005 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-08-04 15:00:02,006 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-08-04 15:00:02,006 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-08-04 15:00:02,007 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-08-04 15:00:02,008 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-08-04 15:00:02,880 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Mon, 04 Aug 2025 09:30:03 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'30000'), (b'x-ratelimit-remaining-requests', b'995'), (b'x-ratelimit-remaining-tokens', b'29913'), (b'x-ratelimit-reset-requests', b'6m57.049s'), (b'x-ratelimit-reset-tokens', b'174ms'), (b'x-request-id', b'req_01k1t6n8nmeyhaebqntjmcsvd7'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Server', b'cloudflare'), (b'CF-RAY', b'969d08a3ee353a75-BOM'), (b'Content-Encoding', b'gzip'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-08-04 15:00:02,881 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 15:00:02,882 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-08-04 15:00:02,883 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-08-04 15:00:02,883 - httpcore.http11 - DEBUG - response_closed.started
+2025-08-04 15:00:02,883 - httpcore.http11 - DEBUG - response_closed.complete
+2025-08-04 15:00:02,883 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Mon, 04 Aug 2025 09:30:03 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '30000', 'x-ratelimit-remaining-requests': '995', 'x-ratelimit-remaining-tokens': '29913', 'x-ratelimit-reset-requests': '6m57.049s', 'x-ratelimit-reset-tokens': '174ms', 'x-request-id': 'req_01k1t6n8nmeyhaebqntjmcsvd7', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'server': 'cloudflare', 'cf-ray': '969d08a3ee353a75-BOM', 'content-encoding': 'gzip', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-08-04 15:00:02,885 - __main__ - INFO - Groq response received: ```sql
+SELECT *
+FROM si_mstr
+LIMIT 5;
+``` 
+
+or 
+
+```sql
+SELECT *
+FROM pt_mstr
+LIMIT 5;
+```
+
+or 
+
+```...
+2025-08-04 15:00:02,885 - __main__ - INFO - Extracted SQL: SELECT *
+FROM si_mstr
+LIMIT 5;
+2025-08-04 15:00:02,886 - __main__ - INFO - Executing extracted SQL query...
+2025-08-04 15:00:02,886 - __main__ - INFO - Starting query execution: SELECT *
+FROM si_mstr
+LIMIT 5;...
+2025-08-04 15:00:02,887 - __main__ - INFO - Importing pymysql - OK
+2025-08-04 15:00:02,887 - __main__ - INFO - Creating database connection...
+2025-08-04 15:00:02,914 - __main__ - INFO - Database connection created - OK
+2025-08-04 15:00:02,915 - __main__ - INFO - Executing SQL query...
+2025-08-04 15:00:02,928 - __main__ - INFO - Query executed, fetching results...
+2025-08-04 15:00:02,929 - __main__ - INFO - Columns: ['si_site', 'si_desc', 'si_entity', 'si_status', 'si_auto_loc', 'si_user1', 'si_user2', 'si__chr01', 'si__chr02', 'si__chr03', 'si__chr04', 'si__chr05', 'si__dte01', 'si__dte02', 'si__dec01', 'si__dec02', 'si__log01', 'si_gl_set', 'si_cur_set', 'si_db', 'si_xfer_acct', 'si_xfer_cc', 'si_git_acct', 'si_git_cc', 'si_canrun', 'si_ext_vd', 'si_btb_vend', 'si_git_sub', 'si_xfer_sub', 'si_decl', 'si_xfer_ownership', 'si_git_location', 'si_domain', 'si_type', 'oid_si_mstr', 'si_insp_loc', 'si_useplansched_wbs', 'si_mod_userid', 'si_mod_date', 'si_arap_sub', 'si_network_avl']
+2025-08-04 15:00:02,930 - __main__ - INFO - Fetched 5 rows
+2025-08-04 15:00:02,931 - __main__ - INFO - Data conversion complete
+2025-08-04 15:00:02,931 - __main__ - INFO - Connection closed - Query execution complete
+2025-08-04 15:00:02,932 - __main__ - INFO - Query executed successfully, generating summary...
+2025-08-04 15:00:02,932 - __main__ - INFO - Query generation and execution complete
+2025-08-04 15:00:02,933 - __main__ - INFO - Response generation complete
+2025-08-04 15:00:02,934 - __main__ - INFO - Message added to history
+2025-08-04 15:01:24,658 - __main__ - INFO - Initializing components...
+2025-08-04 15:01:24,750 - __main__ - INFO - User input received: 'what is status of my inventory'
+2025-08-04 15:01:24,754 - __main__ - INFO - Starting response generation...
+2025-08-04 15:01:24,757 - __main__ - INFO - Starting query generation for: 'what is status of my inventory'
+2025-08-04 15:01:24,758 - __main__ - INFO - Groq client found, generating SQL...
+2025-08-04 15:01:24,758 - __main__ - INFO - Sending request to Groq...
+2025-08-04 15:01:24,759 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-c22401b0-c6d9-4395-8041-62b6bc4402d4', 'json_data': {'messages': [{'role': 'user', 'content': '\n        You are a MySQL expert. Convert this question to SQL for a QAD ERP database:\n        \n        Question: what is status of my inventory\n        \n        Available tables: si_mstr, pt_mstr, loc_mstr, in_mstr, ld_det, po_mstr, pod_det\n        \n        Return only the SQL query wrapped in ```sql ... ``` tags.\n        '}], 'model': 'meta-llama/llama-4-scout-17b-16e-instruct', 'max_tokens': 500, 'temperature': 0}}
+2025-08-04 15:01:24,760 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-08-04 15:01:24,761 - httpcore.connection - DEBUG - close.started
+2025-08-04 15:01:24,761 - httpcore.connection - DEBUG - close.complete
+2025-08-04 15:01:24,762 - httpcore.connection - DEBUG - connect_tcp.started host='api.groq.com' port=443 local_address=None timeout=5.0 socket_options=None
+2025-08-04 15:01:24,855 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001DC8A8CB5C0>
+2025-08-04 15:01:24,856 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x000001DC8A8B5D90> server_hostname='api.groq.com' timeout=5.0
+2025-08-04 15:01:24,897 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001DCF8435A30>
+2025-08-04 15:01:24,900 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-08-04 15:01:24,902 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-08-04 15:01:24,904 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-08-04 15:01:24,906 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-08-04 15:01:24,906 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-08-04 15:01:25,225 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Mon, 04 Aug 2025 09:31:25 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'30000'), (b'x-ratelimit-remaining-requests', b'994'), (b'x-ratelimit-remaining-tokens', b'29913'), (b'x-ratelimit-reset-requests', b'7m15.528999999s'), (b'x-ratelimit-reset-tokens', b'174ms'), (b'x-request-id', b'req_01k1t6qskcezdrk2zyhgap6v7f'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Server', b'cloudflare'), (b'CF-RAY', b'969d0aaa0940441e-BOM'), (b'Content-Encoding', b'gzip'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-08-04 15:01:25,226 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-08-04 15:01:25,227 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-08-04 15:01:25,227 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-08-04 15:01:25,227 - httpcore.http11 - DEBUG - response_closed.started
+2025-08-04 15:01:25,227 - httpcore.http11 - DEBUG - response_closed.complete
+2025-08-04 15:01:25,228 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Mon, 04 Aug 2025 09:31:25 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '30000', 'x-ratelimit-remaining-requests': '994', 'x-ratelimit-remaining-tokens': '29913', 'x-ratelimit-reset-requests': '7m15.528999999s', 'x-ratelimit-reset-tokens': '174ms', 'x-request-id': 'req_01k1t6qskcezdrk2zyhgap6v7f', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'server': 'cloudflare', 'cf-ray': '969d0aaa0940441e-BOM', 'content-encoding': 'gzip', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-08-04 15:01:25,229 - __main__ - INFO - Groq response received: ```sql
+SELECT 
+  si.item,
+  si.description,
+  im.qtyonhand AS on_hand,
+  im.qtypcomm AS on_commitmen...
+2025-08-04 15:01:25,229 - __main__ - INFO - Extracted SQL: SELECT 
+  si.item,
+  si.description,
+  im.qtyonhand AS on_hand,
+  im.qtypcomm AS on_commitment,
+  im.qtypord AS on_order,
+  ld.location
+FROM 
+  si_mstr si
+  JOIN in_mstr im ON si.item = im.item
+  JOIN ld_det ld ON si.item = ld.item
+  JOIN loc_mstr lm ON ld.location = lm.location
+ORDER BY 
+  si.item, 
+  ld.location;
+2025-08-04 15:01:25,230 - __main__ - INFO - Executing extracted SQL query...
+2025-08-04 15:01:25,231 - __main__ - INFO - Starting query execution: SELECT 
+  si.item,
+  si.description,
+  im.qtyonhan...
+2025-08-04 15:01:25,231 - __main__ - INFO - Importing pymysql - OK
+2025-08-04 15:01:25,231 - __main__ - INFO - Creating database connection...
+2025-08-04 15:01:25,234 - __main__ - INFO - Database connection created - OK
+2025-08-04 15:01:25,235 - __main__ - INFO - Executing SQL query...
+2025-08-04 15:01:25,243 - __main__ - INFO - Query execution error: (1054, "Unknown column 'si.item' in 'field list'")
+2025-08-04 15:01:25,265 - __main__ - INFO - Traceback: Traceback (most recent call last):
+  File "D:\apps_py\ask_it\debug_app.py", line 137, in execute_query_debug
+    cursor.execute(sql_query)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\apps_py\ask_it\venv\Lib\site-packages\pymysql\cursors.py", line 153, in execute
+    result = self._query(query)
+  File "D:\apps_py\ask_it\venv\Lib\site-packages\pymysql\cursors.py", line 322, in _query
+    conn.query(q)
+    ~~~~~~~~~~^^^
+  File "D:\apps_py\ask_it\venv\Lib\site-packages\pymysql\connections.py", line 563, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\apps_py\ask_it\venv\Lib\site-packages\pymysql\connections.py", line 825, in _read_query_result
+    result.read()
+    ~~~~~~~~~~~^^
+  File "D:\apps_py\ask_it\venv\Lib\site-packages\pymysql\connections.py", line 1199, in read
+    first_packet = self.connection._read_packet()
+  File "D:\apps_py\ask_it\venv\Lib\site-packages\pymysql\connections.py", line 775, in _read_packet
+    packet.raise_for_error()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\apps_py\ask_it\venv\Lib\site-packages\pymysql\protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\apps_py\ask_it\venv\Lib\site-packages\pymysql\err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.OperationalError: (1054, "Unknown column 'si.item' in 'field list'")
+
+2025-08-04 15:01:25,268 - __main__ - INFO - Query execution failed: Query execution error: (1054, "Unknown column 'si.item' in 'field list'")
+2025-08-04 15:01:25,269 - __main__ - INFO - Response generation complete
+2025-08-04 15:01:25,271 - __main__ - INFO - Message added to history

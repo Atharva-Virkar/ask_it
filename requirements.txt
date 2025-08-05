@@ -1,0 +1,8 @@
+streamlit
+sqlalchemy
+pymysql
+langchain-community
+sentence-transformers
+chromadb
+pandas
+ollama
